@@ -1,0 +1,31 @@
+name: test
+
+# Pull requests, and pushes, which include the updates neorex's release
+# workflow makes.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        # one per release tarball: macOS arm64 and x86_64, Linux x86_64 and
+        # arm64. Homebrew has no Neovim bottle for Intel Macs, so that one
+        # builds Neovim from source.
+        os: [macos-latest, macos-15-intel, ubuntu-latest, ubuntu-24.04-arm]
+    name: test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    steps:
+      # also checks out this repo as the tap alexrlocke/tap
+      - uses: Homebrew/actions/setup-homebrew@main
+      - run: brew style alexrlocke/tap
+      - run: brew install alexrlocke/tap/neorex
+      - run: brew audit --strict --online alexrlocke/tap/neorex
+      - run: brew test alexrlocke/tap/neorex
