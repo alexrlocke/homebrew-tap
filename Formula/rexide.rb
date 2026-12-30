@@ -10,23 +10,23 @@ class Rexide < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/alexrlocke/rexide/releases/download/v0.2.0/rexide-aarch64-macos.tar.gz"
-      sha256 "70eb8a3561af76ff8812f3a4671645a9a88c69ed5e8191ce6a65a28ed9e66c74"
+      url "https://github.com/alexrlocke/rexide/releases/download/v0.2.1/rexide-aarch64-macos.tar.gz"
+      sha256 "cb59378cb6938df4b03d00588c1edb0295b38622a100fd99debb919738ee6550"
     end
     on_intel do
-      url "https://github.com/alexrlocke/rexide/releases/download/v0.2.0/rexide-x86_64-macos.tar.gz"
-      sha256 "2dfbaa18c7239adbd34ada018e16dda1593843986e128968809ac5960bf1a585"
+      url "https://github.com/alexrlocke/rexide/releases/download/v0.2.1/rexide-x86_64-macos.tar.gz"
+      sha256 "9cd8a047ef8bb34b2e1c5d28caddd982619d55da609448d67326e3032a6db683"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/alexrlocke/rexide/releases/download/v0.2.0/rexide-aarch64-linux.tar.gz"
-      sha256 "555962663a9a83efdd4c6eb5f47302e55cff76b3cf20d831c1ad8e817e37006b"
+      url "https://github.com/alexrlocke/rexide/releases/download/v0.2.1/rexide-aarch64-linux.tar.gz"
+      sha256 "4e80c12d6785c4bd7020cb801d3bfbee87e99d47a59f547ed217ca5dd0f652ea"
     end
     on_intel do
-      url "https://github.com/alexrlocke/rexide/releases/download/v0.2.0/rexide-x86_64-linux.tar.gz"
-      sha256 "18e4d45f5e00761862a7a559ca7aefc166e022332fa6e8e3190e46bd27916e79"
+      url "https://github.com/alexrlocke/rexide/releases/download/v0.2.1/rexide-x86_64-linux.tar.gz"
+      sha256 "9173a266aaaf118aa3cef0fa60cbd4b2d927bc8604f88c49c71e26261a5ba823"
     end
   end
 
