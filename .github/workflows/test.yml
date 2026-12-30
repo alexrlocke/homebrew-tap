@@ -25,7 +25,11 @@ jobs:
     steps:
       # also checks out this repo as the tap alexrlocke/tap
       - uses: Homebrew/actions/setup-homebrew@main
-      - run: brew style alexrlocke/tap
       - run: brew install alexrlocke/tap/neorex
-      - run: brew audit --strict --online alexrlocke/tap/neorex
       - run: brew test alexrlocke/tap/neorex
+      # these check every platform from one runner. On Intel Macs brew style
+      # would first have to build its linters from source.
+      - if: matrix.os == 'ubuntu-latest'
+        run: brew style alexrlocke/tap
+      - if: matrix.os == 'ubuntu-latest'
+        run: brew audit --strict --online --os=all --arch=all alexrlocke/tap/neorex
